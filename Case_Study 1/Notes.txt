@@ -1,0 +1,53 @@
+Case 1 --> Establish Ansible Connectivity and Ansible Ad-Hoc commands.
+
+Installing Ansible on Ubuntu
+==================
+https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html
+
+ansible --version  --> This is where host file will exists
+ansible-doc -l | wc -l  --> Count how many modules are there
+ansible-doc -l | grep -i  aws --> How many modules related to AWS
+
+Adding slaves into Host files
+============================
+[dev]
+dev1 ansible_ssh_host=192.168.100.10
+dev2 ansible_ssh_host=192.168.100.20
+
+also enable ICMP instead TSHOOTING other stuff SEC GROUP
+
+Then go through .ssh process
+
+ssh-keygen
+ssh-copy-id dev1@IP
+
+ansible -m ping dev1
+ansible -m ping dev2
+ansible -m ping dev
+
+
+=======
+ADHOC
+=======
+ansible -a 'uptime'  all  # a stand for Action
+ansible -a 'uptime' slave 
+ansible -a 'whoami' slave
+ansible -b -a 'whoami' slave  # b is become *Sudo privileges
+ansible -a 'ls -al' slave
+ansible -a 'lsof -i -P -n '  slave
+
+=======
+MODULES
+=======
+ansible -m command -a 'ls -al' slave (so command is a module)
+ansible -b -m apt -a  'name=apache2 state=present' slave # going to install apache2
+ansible -b -m apt -a  'name=apache2 state=latest' slave # will install and update as well
+ansible -b -m service -a  'name=apache2 enabled=true' slave  # Keep service enabled on boot
+ansible -b -m service -a  'name=apache2 state=started' slave  # Will restart the service
+ansible -b -m service -a  'name=apache2 state=stopped' slave  # Will Stop the service
+ansible -b -m apt -a  'name=apache2 state=absent' slave # remove apache2
+ansible -b -m shell -a  'echo "Welcome to Devops" > /home/ubuntu/welcome.txt' slave # save a file
+ansible -b -m raw -a  'echo "Welcome to Devops with Raw example" > /home/ubuntu/welcome2.txt' slave # save a file # RAW --> even if the python is not installed you can directly connect with slaves
+ansible -b -m file -a  'path="/home/ubuntu/welcome2.txt" state=absent' slave  # going to remove the file
+
+ansible -m setup slave #variables
