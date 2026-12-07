@@ -11,8 +11,9 @@ ansible-doc -l | grep -i  aws --> How many modules related to AWS
 Adding slaves into Host files
 ============================
 [dev]
-dev1 ansible_ssh_host=192.168.100.10
-dev2 ansible_ssh_host=192.168.100.20
+dev1 ansible_ssh_host=172.17.0.2
+dev2 ansible_ssh_host=172.17.0.3
+dev3 ansible_ssh_host=172.17.0.4
 
 also enable ICMP instead TSHOOTING other stuff SEC GROUP
 
