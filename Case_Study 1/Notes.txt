@@ -42,6 +42,7 @@ MODULES
 =======
 ansible -m command -a 'ls -al' slave (so command is a module)
 ansible -b -m apt -a  'name=apache2 state=present' slave # going to install apache2
+ansible -b -m apt -a 'name=apache2 state=present update_cache=yes' -i inventory.txt all # refresh the apt cache as part of the install
 ansible -b -m apt -a  'name=apache2 state=latest' slave # will install and update as well
 ansible -b -m service -a  'name=apache2 enabled=true' slave  # Keep service enabled on boot
 ansible -b -m service -a  'name=apache2 state=started' slave  # Will restart the service
