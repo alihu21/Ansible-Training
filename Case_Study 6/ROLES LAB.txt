@@ -1,0 +1,76 @@
+XXXXXXXXX ROLES LAB XXXXXXXXXXXXXXX
+
+Case 6 --> ansible roles
+
+STEP -1 create a new Ansible role named "project" using the ansible-galaxy command, 
+which is part of Ansible's built-in functionality for managing roles and collections.
+
+cd /etc/ansible/roles --> This is the path where ansible roles should be written
+sudo ansible-galaxy init project --offline  --> ininitlize the galaxy to create a project role 
+Check the structure using tree command
+
+STEP -2 define the specific actions or steps that Ansible will perform when the role is 
+applied. This folder typically contains a main.yml file, 
+which lists all the tasks that are part of the role. 
+Tasks are the fundamental building blocks in Ansible, 
+and they describe the individual operations that should be carried out on the target hosts.
+
+cd /etc/ansible/roles
+cd project/
+cd tasks/
+under main.yaml add the following files.
+- include_tasks: package.yaml
+- include_tasks: configuration.yaml
+- include_tasks: start.yaml
+
+
+
+STEP -3 Whatever the files mentioned in step2 need to be created
+ 
+package.yaml
+---
+ - name: install apache2
+   apt: name=apache2 update_cache=yes state=latest
+
+
+configuration.yaml
+---
+ - name: Configure website
+   copy: src=index.html dest=/var/www/html/
+
+
+start.yaml
+---
+- name: Starting Apache2 Service
+  service:
+    name: apache2
+    state: started
+
+
+STEP -4 The files folder in an Ansible role is used to store static files that need to 
+be copied directly to the target hosts during the execution of a playbook. 
+These files can include configuration files, scripts, binaries, or any other type of file 
+that needs to be deployed without modification. 
+
+index.html
+<html>
+<body>
+<h1> Hello and Welcome to Devops Program </h1>
+</body>
+</html>
+
+
+STEP -5 Finally under main ansible directory create a playbook that consist of inventory 
+information and the roles we defined earlier.
+
+cd /etc/ansible/
+sudo nano site.yaml
+---
+  - hosts: dev1
+    roles:
+        - project 
+
+
+sudo ansible-playbook site.yaml --syntax-check
+
+
