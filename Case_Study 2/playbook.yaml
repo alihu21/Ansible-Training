@@ -1,0 +1,16 @@
+---
+- hosts: dev1
+  become: true 
+  tasks:
+     - name: any name for test 
+       shell: echo "Welcome to DevOps Dev1" > /home/welcome2.txt
+     - name: what is name
+       shell: whoami > /home/whoami.txt
+
+- hosts: dev2
+  become: true 
+  tasks: 
+     - name: any name for test 
+       shell: echo "Welcome to DevOps Dev2" > /home/welcome2.txt
+     - name: what is name 
+       shell: whoami > /home/whoami.txt
