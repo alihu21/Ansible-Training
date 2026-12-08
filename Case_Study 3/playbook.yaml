@@ -1,0 +1,12 @@
+---
+- hosts: dev1
+  become: true 
+  tasks:
+   - name: Install Apache2 on Dev1
+     apt: name=apache2 state=latest
+
+- hosts: dev2
+  become: true
+  tasks:
+   - name: Install nginx on Dev2
+     apt: name=nginx state=latest 
