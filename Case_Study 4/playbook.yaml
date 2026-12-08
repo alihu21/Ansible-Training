@@ -6,3 +6,4 @@
       apt: name=apache2 state=latest 
     - name: Adding index page for Apache2 Dev1
       script: html.sh
+      
