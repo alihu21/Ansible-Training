@@ -1,0 +1,8 @@
+---
+- hosts: dev1
+  become: true 
+  tasks:
+    - name: Install Apache2 on Dev1
+      apt: name=apache2 state=latest 
+    - name: Adding index page for Apache2 Dev1
+      script: html.sh
